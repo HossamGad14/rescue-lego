@@ -2901,10 +2901,10 @@ function renderPresent() {
   const ag = aggregate(); const pod = $('#podium'); pod.innerHTML = '';
   ag.order.slice(0, 4).forEach((id, i) => {
     const c = byId[id], d = document.createElement('div'); d.className = 'pb' + (c.dark ? ' dark' : ''); d.style.setProperty('--c', c.c);
-    d.style.width = `min(${560 - i * 40}px, 88vw)`; d.style.animationDelay = `${(3 - i) * .25}s`;
+    d.style.width = `min(${700 - i * 36}px, 92vw)`; d.style.whiteSpace = 'nowrap'; d.style.animationDelay = `${(3 - i) * .25}s`;
     d.innerHTML = `<span>#${i + 1}  ${c.ic} ${esc(c.nm)}</span><span>${ag.score[id]} pts</span>`; pod.appendChild(d);
   });
-  $('#pSub').textContent = `${ag.n} towers locked in`;
+  $('#pSub').textContent = `${ag.n} tower${ag.n === 1 ? '' : 's'} locked in`;
   barsHTML($('#pBars'), ag);
 }
 function initAdmin() {
