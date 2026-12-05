@@ -7,166 +7,177 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
-:root{--navy:#0F385A;--ink:#21303D;--cream:#F6F0E4;--paper:#FFFDF8;--yel:#F7B518;--red:#DA291C;--blue:#1F6BC4;--green:#2C9A4B;--orange:#F28A1E;--sky:#4FB3D9;--mute:#7C8895;--line:#E4DACA}
+:root{--navy:#0F385A;--ink:#22313F;--cream:#F6F0E4;--paper:#FFFDF8;--yel:#F7B518;--red:#DA291C;--blue:#1F6BC4;--green:#2C9A4B;--orange:#F28A1E;--sky:#4FB3D9;--mute:#6F7B87;--line:#E6DCCB}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-html,body{margin:0;height:100%}
+html,body{margin:0;min-height:100%}
+html{scroll-behavior:smooth}
 body{font-family:Inter,system-ui,sans-serif;color:var(--ink);background:var(--cream);
-  background-image:radial-gradient(circle at 20% 10%,#fff8 0 18%,transparent 40%),radial-gradient(#e8dcc6 1.2px,transparent 1.3px);background-size:auto,22px 22px;overscroll-behavior:none}
-h1,h2,h3,.fred{font-family:Fredoka,Inter,sans-serif}
-button{font:inherit;cursor:pointer;border:0}
-.screen{display:none;min-height:100%;padding:18px 16px 110px}
-.screen.on{display:block}
-.wrap{max-width:1180px;margin:0 auto}
-.top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:12px}
-.brand{display:flex;align-items:center;gap:10px;font-family:Fredoka;font-weight:700;color:var(--navy);font-size:20px}
-.brand .b{width:38px;height:24px;border-radius:5px;background:var(--red);position:relative;box-shadow:inset 0 -5px 0 #0002}
-.brand .b:before,.brand .b:after{content:"";position:absolute;top:-6px;width:10px;height:7px;border-radius:3px 3px 0 0;background:var(--red)}
-.brand .b:before{left:6px}.brand .b:after{right:6px}
+  background-image:radial-gradient(#e6d9c2 1.2px,transparent 1.3px);background-size:22px 22px;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+h1,h2,h3,.fred{font-family:Fredoka,Inter,sans-serif;text-wrap:balance}
+p{text-wrap:pretty}
+button{font:inherit;cursor:pointer;border:0;color:inherit}
+.screen{display:none;min-height:100vh;padding:20px 18px 120px}
+.screen.on{display:block;animation:fadein .35s ease both}
+@keyframes fadein{from{opacity:0;transform:translateY(8px)}}
+.wrap{max-width:1120px;margin:0 auto}
+.top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:22px}
+.brand{display:flex;align-items:center;gap:10px;font-family:Fredoka,Inter,system-ui,sans-serif;font-weight:600;color:var(--navy);font-size:18px}
 .auc{height:40px;width:auto;display:block}
-.auc.big{height:64px;margin:0 auto 6px}
-.chip{background:#fff;border-radius:99px;padding:8px 14px;font-weight:600;font-size:14px;box-shadow:0 3px 10px #0001;display:inline-flex;gap:8px;align-items:center}
-.timer{font-family:Fredoka;font-weight:700;font-size:20px;color:var(--navy)}
+.auc.big{height:62px;margin:0 auto}
+.chip{background:#fff;border-radius:99px;padding:8px 16px;font-weight:600;font-size:14px;box-shadow:0 2px 0 var(--line),0 6px 16px #3a280c12;display:inline-flex;gap:8px;align-items:center;white-space:nowrap}
+.timer{font-family:Fredoka,Inter,system-ui,sans-serif;font-weight:600;font-size:20px;color:var(--navy);font-variant-numeric:tabular-nums}
 .timer.low{color:var(--red);animation:pulse 1s infinite}
 @keyframes pulse{50%{transform:scale(1.08)}}
+.lead{font-family:Fredoka,Inter,system-ui,sans-serif;font-weight:600;font-size:30px;line-height:1.15;color:var(--navy);margin:0 0 8px}
+.step{display:inline-block;font-size:13px;font-weight:700;color:var(--navy);background:#fff;border-radius:99px;padding:5px 12px;margin-bottom:12px;box-shadow:0 2px 0 var(--line)}
+.sub{color:var(--mute);margin:0;font-size:16px;line-height:1.55;max-width:640px}
 
-/* ---------- join ---------- */
-.join{max-width:460px;margin:7vh auto 0;text-align:center}
-.join h1{font-size:40px;line-height:1.05;color:var(--navy);margin:18px 0 8px}
-.join p{color:var(--mute);font-size:16px;line-height:1.5;margin:0 0 22px}
-.stack3{display:flex;justify-content:center;gap:4px;margin-top:10px}
-.input{width:100%;padding:16px 18px;border-radius:16px;border:2px solid var(--line);background:#fff;font-size:18px;outline:none;text-align:center}
+/* join */
+.join{max-width:440px;margin:6vh auto 0;text-align:center}
+.join h1{font-size:40px;line-height:1.1;color:var(--navy);margin:22px 0 12px}
+.join p{color:var(--mute);font-size:17px;line-height:1.6;margin:0 0 26px}
+.studs{display:flex;justify-content:center;gap:8px;margin-top:22px}
+.studs i{width:40px;height:22px;border-radius:6px;background:var(--c);position:relative;box-shadow:inset 0 -4px 0 #0002}
+.studs i:before,.studs i:after{content:"";position:absolute;top:-6px;width:11px;height:7px;border-radius:4px 4px 0 0;background:var(--c)}
+.studs i:before{left:6px}.studs i:after{right:6px}
+.input{width:100%;padding:17px 18px;border-radius:16px;border:2px solid var(--line);background:#fff;font-size:18px;outline:none;text-align:center;transition:border-color .2s}
 .input:focus{border-color:var(--navy)}
-.cta{margin-top:14px;width:100%;padding:16px;border-radius:16px;background:var(--navy);color:#fff;font-family:Fredoka;font-weight:600;font-size:20px;box-shadow:0 6px 0 #071f33;transition:transform .1s}
-.cta:active{transform:translateY(4px);box-shadow:0 2px 0 #071f33}
-.cta[disabled]{opacity:.4}
-.ghost{background:#fff;color:var(--navy);box-shadow:0 6px 0 #d8cfbf}
+.cta{margin-top:14px;width:100%;padding:16px 20px;border-radius:16px;background:var(--navy);color:#fff;font-family:Fredoka,Inter,system-ui,sans-serif;font-weight:600;font-size:19px;box-shadow:0 5px 0 #071f33;transition:transform .1s,box-shadow .1s,opacity .2s}
+.cta:active{transform:translateY(3px);box-shadow:0 2px 0 #071f33}
+.cta[disabled]{opacity:.35;pointer-events:none}
+.ghost{background:#fff;color:var(--navy);box-shadow:0 5px 0 #d9cfbe}
 
-/* ---------- brick card ---------- */
-.brick{--c:var(--red);position:relative;border-radius:14px;background:var(--c);color:#fff;padding:22px 14px 14px;min-height:118px;
-  box-shadow:inset 0 -9px 0 #0002,0 10px 18px #3a280c26;user-select:none;touch-action:none;transition:transform .18s,opacity .2s,box-shadow .2s}
-.brick:before{content:"";position:absolute;left:10%;right:10%;top:-11px;height:13px;
-  background:radial-gradient(circle at 50% 100%,var(--c) 0 0) ;
-  background:linear-gradient(var(--c),var(--c)) 0 0/22% 100% no-repeat,linear-gradient(var(--c),var(--c)) 33% 0/22% 100% no-repeat,linear-gradient(var(--c),var(--c)) 67% 0/22% 100% no-repeat,linear-gradient(var(--c),var(--c)) 100% 0/22% 100% no-repeat;border-radius:5px 5px 0 0;filter:brightness(1.04)}
-.brick .ic{font-size:26px;line-height:1}
-.brick .nm{font-family:Fredoka;font-weight:600;font-size:19px;line-height:1.1;margin-top:6px}
-.brick .df{font-size:13.5px;line-height:1.42;margin-top:8px;opacity:.95;display:none}
+/* brick (used on the tray, the tower and the drag ghost) */
+.brick{--c:var(--red);position:relative;border-radius:14px;background:var(--c);color:#fff;
+  display:flex;align-items:center;gap:12px;padding:14px 46px 14px 14px;min-height:66px;margin-top:8px;
+  box-shadow:inset 0 -6px 0 #0000001f,0 6px 14px #3a280c1f;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;
+  transition:transform .2s,opacity .2s,box-shadow .2s}
+.brick:before{content:"";position:absolute;left:14px;right:14px;top:-7px;height:8px;border-radius:5px 5px 0 0;
+  background:radial-gradient(ellipse 9px 8px at 50% 100%,var(--c) 98%,transparent) 0 0/25% 100% repeat-x;filter:brightness(1.05)}
+.brick .ic{font-size:22px;line-height:1;flex:0 0 auto;width:30px;text-align:center}
+.brick .nm{font-family:Fredoka,Inter,system-ui,sans-serif;font-weight:600;font-size:17px;line-height:1.2}
 .brick.dark{color:var(--navy)}
-.brick .flip{position:absolute;right:10px;top:10px;width:26px;height:26px;border-radius:50%;background:#ffffff40;color:inherit;font-weight:700;font-size:14px;display:grid;place-items:center}
-.brick.open .df{display:block}
-.brick.used{opacity:.25;transform:scale(.96)}
-.brick.sel{outline:4px solid var(--navy);outline-offset:3px}
-.drag-ghost{position:fixed;z-index:999;pointer-events:none;transform:rotate(-4deg) scale(1.06);box-shadow:0 26px 40px #0003;width:220px}
+.brick .info{position:absolute;right:10px;top:50%;transform:translateY(-50%);width:28px;height:28px;border-radius:50%;background:#ffffff38;font-weight:700;font-size:14px;display:grid;place-items:center}
+.brick.dark .info{background:#0f385a1c}
+.brick.used{opacity:.3;transform:scale(.97);filter:saturate(.5)}
+.brick.sel{box-shadow:0 0 0 3px #fff,0 0 0 6px var(--navy),0 10px 20px #3a280c26}
+.brick.lift{transform:scale(.96);opacity:.5}
+.drag-ghost{position:fixed;z-index:999;pointer-events:none;margin:0;transform:rotate(-3deg) scale(1.05);box-shadow:0 22px 40px #0000004d;will-change:left,top}
+.tag{position:absolute;right:46px;top:50%;transform:translateY(-50%);font-size:11px;font-weight:700;background:#fff;color:var(--navy);padding:3px 8px;border-radius:99px}
 
-/* ---------- explore (flip cards) ---------- */
-.lead{font-family:Fredoka;font-weight:600;font-size:26px;color:var(--navy);margin:6px 0 4px}
-.sub{color:var(--mute);margin:0 0 18px;font-size:15px}
-.grid6{display:grid;grid-template-columns:repeat(3,1fr);gap:26px 18px;margin-top:22px}
-.fcard{perspective:1000px;height:210px}
-.fcard .in{position:relative;width:100%;height:100%;transition:transform .6s cubic-bezier(.2,.8,.2,1);transform-style:preserve-3d;cursor:pointer}
-.fcard.flipped .in{transform:rotateY(180deg)}
-.fcard .face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden}
-.fcard .face.brick{display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;min-height:0}
-.fcard .face.brick .ic{font-size:40px}
-.fcard .face.brick .nm{font-size:23px}
-.fcard .back{transform:rotateY(180deg);background:#fff;border-radius:14px;padding:18px;box-shadow:0 10px 18px #3a280c26;border-top:10px solid var(--c);display:flex;flex-direction:column}
-.fcard .back h3{margin:0 0 8px;font-size:19px;color:var(--navy)}
-.fcard .back p{margin:0;font-size:14.5px;line-height:1.5;color:var(--ink)}
-.fcard .tap{margin-top:auto;font-size:12px;color:var(--mute)}
-.seen{position:absolute;top:-8px;right:-6px;z-index:3;background:var(--navy);color:#fff;border-radius:99px;font-size:12px;padding:3px 8px;font-weight:700;display:none}
-.fcard.was .seen{display:block}
+/* explore: the six cards */
+.deck{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:26px}
+.ccard{background:#fff;border-radius:20px;overflow:hidden;box-shadow:0 2px 0 var(--line),0 12px 26px #3a280c14;display:flex;flex-direction:column}
+.ccard .hd{--c:var(--red);background:var(--c);color:#fff;padding:22px 20px 18px;position:relative;box-shadow:inset 0 -6px 0 #0000001a}
+.ccard .hd.dark{color:var(--navy)}
+.ccard .hd .ic{font-size:30px;line-height:1}
+.ccard .hd h3{margin:10px 0 0;font-size:22px;line-height:1.2;font-weight:600}
+.ccard .bd{padding:18px 20px 20px;font-size:15.5px;line-height:1.6;color:var(--ink);flex:1}
+.ccard .ft{padding:0 20px 16px;font-size:12.5px;font-weight:600;color:var(--mute)}
+.dots{display:none;justify-content:center;gap:7px;margin-top:16px}
+.dots i{width:8px;height:8px;border-radius:99px;background:#d8ccb7;transition:width .25s,background .25s}
+.dots i.on{width:22px;background:var(--navy)}
 
-/* ---------- build ---------- */
-.board{display:grid;grid-template-columns:1fr 360px;gap:26px;align-items:start}
-.tray{display:grid;grid-template-columns:repeat(2,1fr);gap:24px 16px;padding-top:12px}
-.tower{background:#fff;border-radius:24px;padding:18px 18px 22px;box-shadow:0 14px 30px #3a280c1f;position:sticky;top:14px}
-.tower h3{margin:0 0 4px;color:var(--navy);font-size:20px}
-.tower .hint{font-size:13px;color:var(--mute);margin-bottom:14px}
-.slot{position:relative;border:2.5px dashed #cdbfa8;border-radius:14px;min-height:84px;margin-bottom:18px;display:flex;align-items:center;padding-left:58px;background:#fbf7ef;transition:background .15s,border-color .15s}
-.slot .n{position:absolute;left:12px;top:50%;transform:translateY(-50%);width:36px;height:36px;border-radius:50%;background:var(--navy);color:#fff;font-family:Fredoka;font-weight:700;display:grid;place-items:center;font-size:18px}
-.slot .lab{color:#b4a68d;font-size:14px;font-weight:600}
-.slot.hot{background:#eaf4ff;border-color:var(--blue)}
-.slot.filled{border-style:solid;border-color:transparent;background:transparent;padding-left:0}
-.slot.filled .n{z-index:4;left:-14px;box-shadow:0 0 0 4px #fff}
-.slot .brick{width:100%;min-height:76px;padding:16px 40px 12px 30px}
-.slot .brick .nm{font-size:18px;margin-top:0}
-.slot .brick .ic{display:none}
-.slot .x{position:absolute;right:8px;top:50%;transform:translateY(-50%);z-index:5;width:28px;height:28px;border-radius:50%;background:#ffffffcc;color:var(--navy);font-weight:700}
+/* build */
+.board{display:grid;grid-template-columns:1fr 380px;gap:30px;align-items:start;margin-top:26px}
+.tray{display:grid;grid-template-columns:repeat(2,1fr);gap:20px 16px;align-content:start}
+.tower{background:#fff;border-radius:22px;padding:20px 20px 22px;box-shadow:0 2px 0 var(--line),0 14px 30px #3a280c17;position:sticky;top:16px}
+.tower h3{margin:0;color:var(--navy);font-size:21px;font-weight:600}
+.tower .hint{font-size:13.5px;color:var(--mute);margin:4px 0 16px}
+.slot{display:grid;grid-template-columns:36px 1fr;gap:12px;align-items:center;margin-bottom:12px}
+.slot .n{width:36px;height:36px;border-radius:50%;background:var(--navy);color:#fff;font-family:Fredoka,Inter,system-ui,sans-serif;font-weight:600;display:grid;place-items:center;font-size:17px}
+.slot .drop{position:relative;min-height:66px;border:2px dashed #d3c5ad;border-radius:14px;background:#fbf7ef;display:flex;align-items:center;padding:0 16px;color:#a8987d;font-size:14px;font-weight:600;transition:background .15s,border-color .15s}
+.slot.hot .drop{background:#eaf3ff;border-color:var(--blue)}
+.slot.filled .drop{border:0;background:none;padding:0;display:block;min-height:0}
+.slot.filled .brick{margin-top:8px}
+.slot .x{position:absolute;right:10px;top:calc(50% + 4px);transform:translateY(-50%);z-index:5;width:28px;height:28px;border-radius:50%;background:#ffffffd9;color:var(--navy);font-weight:700;font-size:16px;line-height:1}
 .slot.snap .brick{animation:snap .35s cubic-bezier(.2,1.6,.4,1)}
-@keyframes snap{0%{transform:translateY(-26px) scale(1.06)}100%{transform:none}}
-.base{height:16px;border-radius:6px;background:linear-gradient(#5b6b78,#3e4b56);margin-top:-4px}
-.dock{position:fixed;left:0;right:0;bottom:0;padding:12px 16px calc(12px + env(safe-area-inset-bottom));background:#fffdf8ee;backdrop-filter:blur(8px);border-top:1px solid var(--line);z-index:50}
-.dock .wrap{display:flex;gap:12px;align-items:center}
+@keyframes snap{0%{transform:translateY(-18px) scale(1.04)}100%{transform:none}}
+.base{height:14px;border-radius:7px;background:linear-gradient(#5b6b78,#3e4b56);margin:4px 0 0 48px}
+.dock{position:fixed;left:0;right:0;bottom:0;padding:12px 18px calc(12px + env(safe-area-inset-bottom));background:#fffdf8e6;-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border-top:1px solid var(--line);z-index:50}
+.dock .wrap{display:flex;gap:12px;align-items:center;max-width:720px}
 .dock .cta{margin:0}
-.toast{position:fixed;left:50%;top:18px;transform:translateX(-50%) translateY(-120px);background:var(--navy);color:#fff;padding:12px 20px;border-radius:14px;font-weight:600;z-index:1000;transition:transform .35s;box-shadow:0 10px 30px #0003;max-width:90vw;text-align:center}
-.toast.on{transform:translateX(-50%) translateY(0)}
+.toast{position:fixed;left:50%;bottom:96px;transform:translate(-50%,40px);opacity:0;background:var(--navy);color:#fff;padding:12px 20px;border-radius:14px;font-weight:600;font-size:15px;z-index:1000;transition:transform .3s,opacity .3s;box-shadow:0 10px 30px #0003;max-width:88vw;text-align:center;pointer-events:none}
+.toast.on{transform:translate(-50%,0);opacity:1}
 
-/* ---------- done / results ---------- */
-.center{max-width:620px;margin:6vh auto 0;text-align:center}
-.mini{display:flex;flex-direction:column;gap:7px;align-items:center;margin:16px auto}
-.mini .mb{--c:var(--red);width:230px;padding:9px 10px;border-radius:9px;background:var(--c);color:#fff;font-family:Fredoka;font-weight:600;font-size:15px;box-shadow:inset 0 -5px 0 #0002;position:relative}
-.mini .mb.dark{color:var(--navy)}
-.mini .mb b{position:absolute;left:-30px;top:50%;transform:translateY(-50%);color:var(--navy);font-family:Fredoka}
+/* definition sheet */
+.veil{position:fixed;inset:0;background:#0f385a59;z-index:800;opacity:0;pointer-events:none;transition:opacity .25s}
+.veil.on{opacity:1;pointer-events:auto}
+.sheet{position:fixed;left:50%;bottom:0;width:min(560px,100%);transform:translate(-50%,105%);z-index:801;transition:transform .32s cubic-bezier(.2,.9,.25,1);padding:0 12px calc(12px + env(safe-area-inset-bottom))}
+.sheet.on{transform:translate(-50%,0)}
+.sheet .ccard{box-shadow:0 -10px 40px #0003}
+.sheet .cta{margin:0 20px 20px;width:calc(100% - 40px)}
+
+/* done and results */
+.center{max-width:640px;margin:5vh auto 0;text-align:center}
+.mini{display:flex;flex-direction:column;gap:8px;align-items:center;margin:22px auto}
+.mini .mb{--c:var(--red);display:grid;grid-template-columns:30px 1fr;align-items:center;width:min(320px,100%);gap:8px}
+.mini .mb b{font-family:Fredoka,Inter,system-ui,sans-serif;font-weight:600;color:var(--navy);font-size:17px}
+.mini .mb span{display:block;padding:11px 14px;border-radius:11px;background:var(--c);color:#fff;font-family:Fredoka,Inter,system-ui,sans-serif;font-weight:600;font-size:16px;text-align:left;box-shadow:inset 0 -5px 0 #0000001f}
+.mini .mb.dark span{color:var(--navy)}
 .bars{text-align:left;margin-top:18px}
-.bar{display:grid;grid-template-columns:170px 1fr 56px;gap:10px;align-items:center;margin:9px 0;font-weight:600;font-size:14px}
+.bar{display:grid;grid-template-columns:190px 1fr 48px;gap:12px;align-items:center;margin:10px 0;font-weight:600;font-size:14px}
 .bar .t{height:26px;border-radius:8px;background:#efe6d6;overflow:hidden}
 .bar .f{height:100%;border-radius:8px;background:var(--c);transition:width .8s cubic-bezier(.2,.8,.2,1)}
 .wall{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:14px;margin-top:16px}
-.pcard{background:#fff;border-radius:16px;padding:12px;box-shadow:0 6px 16px #3a280c1a}
-.pcard .who{font-weight:700;color:var(--navy);display:flex;justify-content:space-between;align-items:center;gap:6px;font-size:14px}
-.pcard .st{font-size:11px;font-weight:700;padding:3px 8px;border-radius:99px;background:#eee;color:#666;white-space:nowrap}
+.pcard{background:#fff;border-radius:16px;padding:14px;box-shadow:0 2px 0 var(--line),0 6px 16px #3a280c12;text-align:left}
+.pcard .who{font-weight:700;color:var(--navy);display:flex;justify-content:space-between;align-items:center;gap:6px;font-size:14.5px;margin-bottom:4px}
+.pcard .st{font-size:11px;font-weight:700;padding:3px 9px;border-radius:99px;background:#eee;color:#666;white-space:nowrap}
 .pcard .st.ok{background:#dff3e6;color:#1f7337}.pcard .st.go{background:#fff2d1;color:#8a6200}
-.pcard .mb2{margin-top:6px;border-radius:7px;padding:5px 8px;font-size:12.5px;font-weight:600;color:#fff;background:var(--c)}
+.pcard .mb2{margin-top:6px;border-radius:8px;padding:6px 10px;font-size:13px;font-weight:600;color:#fff;background:var(--c)}
 .pcard .mb2.dark{color:var(--navy)}
-.pcard .mb2.empty{background:#f2ece0;color:#b9ab92}
+.pcard .mb2.empty{background:#f3ede2;color:#b7a98f}
 
-/* ---------- admin ---------- */
+/* admin */
 .adm{display:grid;grid-template-columns:330px 1fr;gap:22px}
-.panel{background:#fff;border-radius:20px;padding:18px;box-shadow:0 10px 24px #3a280c1a}
-.panel h3{margin:0 0 10px;color:var(--navy)}
-.qr{background:#fff;border-radius:16px;padding:10px;display:grid;place-items:center}
+.panel{background:#fff;border-radius:20px;padding:20px;box-shadow:0 2px 0 var(--line),0 10px 24px #3a280c12}
+.panel h3{margin:0 0 12px;color:var(--navy);font-weight:600}
+.qr{background:#fff;border-radius:16px;padding:6px;display:grid;place-items:center}
 .qr svg{width:100%;height:auto}
 .link{font-size:12.5px;word-break:break-all;color:var(--blue);margin-top:8px;text-align:center}
-.ctl{display:grid;gap:10px;margin-top:14px}
-.ctl button{padding:13px;border-radius:12px;font-family:Fredoka;font-weight:600;font-size:16px;background:#f1ebe0;color:var(--navy)}
+.ctl{display:grid;gap:10px;margin-top:16px}
+.ctl button{padding:13px;border-radius:12px;font-family:Fredoka,Inter,system-ui,sans-serif;font-weight:600;font-size:16px;background:#f2ece1;color:var(--navy)}
 .ctl button.pri{background:var(--navy);color:#fff}
 .ctl button.red{background:#fde7e5;color:var(--red)}
-.ctl button.on{outline:3px solid var(--yel)}
+.ctl button.on{box-shadow:0 0 0 3px var(--yel)}
 .kpis{display:flex;gap:10px;flex-wrap:wrap}
-.kpi{flex:1;min-width:110px;background:#fbf7ef;border-radius:14px;padding:12px}
-.kpi b{display:block;font-family:Fredoka;font-size:30px;color:var(--navy)}
-.kpi span{font-size:12px;color:var(--mute);font-weight:600}
-/* present */
+.kpi{flex:1;min-width:110px;background:#fbf7ef;border-radius:14px;padding:12px 14px}
+.kpi b{display:block;font-family:Fredoka,Inter,system-ui,sans-serif;font-weight:600;font-size:30px;color:var(--navy)}
+.kpi span{font-size:12.5px;color:var(--mute);font-weight:600}
 .present{position:fixed;inset:0;background:var(--cream);z-index:900;display:none;padding:4vh 5vw;overflow:auto}
 .present.on{display:block}
 .present h1{font-size:clamp(28px,4vw,56px);color:var(--navy);margin:0}
 .podium{display:flex;flex-direction:column;align-items:center;gap:12px;margin-top:3vh}
-.podium .pb{--c:var(--red);position:relative;border-radius:14px;background:var(--c);color:#fff;font-family:Fredoka;font-weight:600;font-size:clamp(18px,2.2vw,30px);padding:18px 26px;box-shadow:inset 0 -10px 0 #0002,0 14px 24px #0002;display:flex;justify-content:space-between;gap:30px;animation:rise .7s both}
+.podium .pb{--c:var(--red);border-radius:14px;background:var(--c);color:#fff;font-family:Fredoka,Inter,system-ui,sans-serif;font-weight:600;font-size:clamp(18px,2.2vw,30px);padding:18px 26px;box-shadow:inset 0 -10px 0 #0002,0 14px 24px #0002;display:flex;justify-content:space-between;gap:30px;animation:rise .7s both}
 .podium .pb.dark{color:var(--navy)}
-@keyframes rise{from{transform:translateY(40px);opacity:0}}
+@keyframes rise{from{transform:translateY(30px);opacity:0}}
 .close{position:absolute;right:24px;top:20px;padding:10px 16px;border-radius:12px;background:#fff;color:var(--navy);font-weight:700}
 
+/* phones */
 @media (max-width:820px){
-  .auc{height:30px}.auc.big{height:54px}
-  .grid6{grid-template-columns:repeat(2,1fr);gap:22px 12px}
-  .fcard{height:250px}
-  .fcard .back{padding:14px}
-  .fcard .back p{font-size:13.5px;line-height:1.42}
-  .fcard .back h3{font-size:16.5px}
-  .board{grid-template-columns:1fr}
-  .tower{position:relative;top:0;padding:12px 14px 16px}
-  .tower .hint{margin-bottom:10px}
-  .lead{font-size:21px}.sub{font-size:13.5px;margin-bottom:10px}
-  .board{gap:14px}
-  .tray{grid-template-columns:repeat(3,1fr);gap:18px 10px;padding-top:12px}
-  .tray .brick{min-height:92px;padding:18px 8px 10px;text-align:center}
-  .tray .brick .nm{font-size:14.5px}.tray .brick .ic{font-size:22px}
-  .tray .brick .flip{display:none}
-  .slot{min-height:56px;margin-bottom:13px}
-  .slot .brick{min-height:52px;padding:12px 36px 9px 26px}
-  .slot .brick .nm{font-size:16px}
+  .screen{padding:16px 0 120px}
+  .wrap{padding:0 16px}
+  .auc{height:32px}.auc.big{height:52px}
+  .join{padding:0 18px}.join h1{font-size:33px}.join p{font-size:16px}
+  .lead{font-size:25px}.sub{font-size:15px}
+  .top{margin-bottom:16px}
+  .deck{display:flex;grid-template-columns:none;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain;scrollbar-width:none;margin:20px -16px 0;padding:6px 16px 14px;scroll-padding:0 16px}
+  .deck::-webkit-scrollbar{display:none}
+  .deck .ccard{flex:0 0 82%;scroll-snap-align:center;scroll-snap-stop:always}
+  .dots{display:flex}
+  .board{grid-template-columns:1fr;gap:20px;margin-top:18px}
+  .tray{gap:16px 10px}
+  .brick{padding:12px 38px 12px 10px;gap:8px;min-height:60px}
+  .brick .ic{font-size:19px;width:24px}
+  .brick .nm{font-size:15px}
+  .brick .info{right:7px;width:26px;height:26px}
+  .tower{position:relative;top:0;padding:16px 14px 18px}
+  .slot{grid-template-columns:30px 1fr;gap:10px;margin-bottom:10px}
+  .slot .n{width:30px;height:30px;font-size:15px}
+  .slot .drop{min-height:60px}
+  .base{margin-left:40px}
   .adm{grid-template-columns:1fr}
-  .bar{grid-template-columns:120px 1fr 44px;font-size:12.5px}
-  .join h1{font-size:32px}
+  .bar{grid-template-columns:130px 1fr 36px;font-size:12.5px;gap:8px}
 }
 </style>
 </head>
@@ -176,11 +187,11 @@ button{font:inherit;cursor:pointer;border:0}
 <section class="screen" id="s-join">
   <div class="join">
     <img class="auc big" src="" alt="The American University in Cairo, Onsi Sawiris School of Business">
-    <div class="stack3"><div class="brand"><div class="b"></div></div><div class="brand"><div class="b" style="background:var(--yel)"></div></div><div class="brand"><div class="b" style="background:var(--blue)"></div></div></div>
-    <h1>LEGO, 2004.<br>Build the rescue tower.</h1>
-    <p>The new CEO can only build four competencies into the company.<br>Which four, and in what order?</p>
+    <div class="studs"><i style="--c:var(--red)"></i><i style="--c:var(--yel)"></i><i style="--c:var(--blue)"></i></div>
+    <h1>LEGO, 2004.<br>Help rebuild the company.</h1>
+    <p>LEGO is losing money fast. The new CEO can focus everyone on just four competencies. Which four would you choose, and in what order?</p>
     <input class="input" id="name" maxlength="28" placeholder="Your first name" autocomplete="given-name">
-    <button class="cta" id="joinBtn" disabled>Join the board</button>
+    <button class="cta" id="joinBtn" disabled>Let's go</button>
     <p id="joinNote" style="margin-top:16px;font-size:13px"></p>
   </div>
 </section>
@@ -188,40 +199,43 @@ button{font:inherit;cursor:pointer;border:0}
 <section class="screen" id="s-explore">
   <div class="wrap">
     <div class="top"><img class="auc" src="" alt="The American University in Cairo, Onsi Sawiris School of Business"><div class="chip" id="hello"></div></div>
-    <div class="lead">Step 1 · Meet the six cards</div>
-    <p class="sub">Tap each card to read what the competency means. <span id="seenCount">0</span> of 6 read.</p>
-    <div class="grid6" id="flipGrid"></div>
+    <div class="step">Step 1 of 2</div>
+    <h2 class="lead">Meet the six competencies</h2>
+    <p class="sub">Read what each one means. In a moment, you'll pick the four LEGO needs most.</p>
+    <div class="deck" id="deck"></div>
+    <div class="dots" id="dots"></div>
   </div>
-  <div class="dock"><div class="wrap"><button class="cta" id="toBuild">Start building →</button></div></div>
+  <div class="dock"><div class="wrap"><button class="cta" id="toBuild">I'm ready to choose</button></div></div>
 </section>
 
 <section class="screen" id="s-build">
   <div class="wrap">
     <div class="top"><img class="auc" src="" alt="The American University in Cairo, Onsi Sawiris School of Business"><div class="chip"><span>⏱</span><span class="timer" id="timer">2:00</span></div></div>
-    <div class="lead">Step 2 · Choose 4 and rank them</div>
-    <p class="sub">Drag a card onto the tower, or tap a card and then tap a level. #1 is the most critical. Two cards stay out.</p>
+    <div class="step">Step 2 of 2</div>
+    <h2 class="lead">Pick four and rank them</h2>
+    <p class="sub" id="buildHelp">Drag a card onto the tower. Number 1 is what LEGO needs most. Two cards stay out.</p>
     <div class="board">
       <div class="tray" id="tray"></div>
       <div class="tower">
-        <h3 class="fred">Your rescue tower</h3>
-        <div class="hint">Top = most critical</div>
+        <h3 class="fred">Your tower</h3>
+        <div class="hint">The top is what LEGO needs most</div>
         <div id="slots"></div>
         <div class="base"></div>
       </div>
     </div>
   </div>
-  <div class="dock"><div class="wrap"><button class="cta ghost" id="backCards" style="flex:0 0 auto;width:auto;padding:16px 18px">Cards</button><button class="cta" id="submitBtn" disabled>Lock my tower</button></div></div>
+  <div class="dock"><div class="wrap"><button class="cta ghost" id="backCards" style="flex:0 0 auto;width:auto;padding:16px 18px">Cards</button><button class="cta" id="submitBtn" disabled>Lock in my tower</button></div></div>
 </section>
 
 <section class="screen" id="s-done">
   <div class="center">
     <img class="auc big" src="" alt="The American University in Cairo, Onsi Sawiris School of Business">
-    <h1 class="fred" style="color:var(--navy);font-size:34px;margin:14px 0 4px">Tower locked!</h1>
-    <p class="sub" id="waitMsg">Waiting for your facilitator to reveal the group's choices…</p>
+    <h1 class="fred" style="color:var(--navy);font-size:34px;margin:18px 0 6px">Your tower is in!</h1>
+    <p class="sub" id="waitMsg" style="margin:0 auto">Hang on. Your facilitator will show everyone's choices soon.</p>
     <div class="mini" id="myTower"></div>
     <button class="cta ghost" id="editBtn" style="max-width:320px">Change my answer</button>
     <div id="reveal" style="display:none;margin-top:28px">
-      <h2 class="fred" style="color:var(--navy);margin:0">The group's tower</h2>
+      <h2 class="fred" style="color:var(--navy);margin:0">What the group built</h2>
       <div class="mini" id="groupTower"></div>
       <div class="bars" id="groupBars"></div>
       <h3 class="fred" style="color:var(--navy);margin-top:26px;text-align:left">Everyone's towers</h3>
@@ -233,7 +247,7 @@ button{font:inherit;cursor:pointer;border:0}
 <!-- ============ ADMIN ============ -->
 <section class="screen" id="s-admin">
   <div class="wrap">
-    <div class="top"><div style="display:flex;align-items:center;gap:16px"><img class="auc" src="" alt="The American University in Cairo, Onsi Sawiris School of Business"><div class="brand" style="font-size:17px">Facilitator view</div></div><div class="chip"><span>⏱</span><span class="timer" id="aTimer">–:––</span></div></div>
+    <div class="top"><div style="display:flex;align-items:center;gap:16px"><img class="auc" src="" alt="The American University in Cairo, Onsi Sawiris School of Business"><div class="brand" style="font-size:17px">Facilitator view</div></div><div class="chip"><span>⏱</span><span class="timer" id="aTimer">2:00</span></div></div>
     <div class="adm">
       <div>
         <div class="panel">
@@ -241,9 +255,9 @@ button{font:inherit;cursor:pointer;border:0}
           <div class="qr" id="qr"></div>
           <div class="link" id="plink"></div>
           <div class="ctl">
-            <button class="pri" id="bStart">Start 2-minute timer</button>
+            <button class="pri" id="bStart">Start the 2 minute timer</button>
             <button id="bLock">Lock answers</button>
-            <button id="bReveal">Reveal results to everyone</button>
+            <button id="bReveal">Show results to everyone</button>
             <button id="bPresent">Present the group tower</button>
             <button class="red" id="bReset">Reset session</button>
           </div>
@@ -273,13 +287,15 @@ button{font:inherit;cursor:pointer;border:0}
 <div class="present" id="present">
   <button class="close" id="pClose">Close</button>
   <img class="auc" style="height:56px" src="" alt="The American University in Cairo, Onsi Sawiris School of Business">
-  <h1 class="fred" style="margin-top:2vh">Our rescue tower</h1>
+  <h1 class="fred" style="margin-top:2vh">The tower we built together</h1>
   <div id="pSub" style="color:var(--mute);font-weight:600;margin-top:6px"></div>
   <div class="podium" id="podium"></div>
   <div class="bars" id="pBars" style="max-width:900px;margin:4vh auto 0"></div>
 </div>
 
 <div class="toast" id="toast"></div>
+<div class="veil" id="veil"></div>
+<div class="sheet" id="sheet"></div>
 
 <script>//---------------------------------------------------------------------
 //
@@ -2590,17 +2606,17 @@ const ROUND_SECONDS = 120;
 
 const CARDS = [
   {id:'strat', nm:'Strategic Thinking', ic:'🧭', c:'#1F6BC4',
-   df:'Sees the bigger picture. Sets a clear long-term direction, focuses people and money on what matters most, and decides what the organisation should stop doing.'},
+   df:'Sees the bigger picture. Sets a clear direction for the years ahead, puts people and money behind what matters most, and decides what the company should stop doing.'},
   {id:'cust', nm:'Customer Focus', ic:'💛', c:'#F7B518', dark:true,
-   df:'Understands what customers truly value and why they buy. Listens to them, and shapes products, services and decisions around delivering that value.'},
+   df:'Knows what customers really value and why they buy. Listens to them closely and shapes products and decisions around what they need.'},
   {id:'biz', nm:'Business Acumen', ic:'📊', c:'#2C9A4B',
-   df:'Understands how the business makes money: costs, margins, cash and risk. Weighs the financial impact of every decision before acting.'},
+   df:'Understands how the company makes money: costs, margins, cash and risk. Thinks through the financial impact of a decision before making it.'},
   {id:'change', nm:'Leading Change', ic:'🚀', c:'#DA291C',
-   df:'Builds a compelling case for change and brings people with it. Keeps momentum and confidence through uncertainty, resistance and difficult decisions.'},
+   df:'Makes a convincing case for change and brings people along. Keeps the team moving and confident through uncertainty, pushback and hard choices.'},
   {id:'create', nm:'Creativity & Innovation', ic:'💡', c:'#F28A1E',
-   df:'Generates original ideas and turns them into new products, services or ways of working. Challenges the usual way of doing things.'},
+   df:'Comes up with fresh ideas and turns them into new products, services or ways of working. Questions the usual way of doing things.'},
   {id:'digital', nm:'Digital Savvy', ic:'📱', c:'#4FB3D9', dark:true,
-   df:'Understands digital technology and trends, and uses them to reach customers, create new experiences and improve how the business works.'}
+   df:'Understands digital tools and trends, and uses them to reach customers, create new experiences and run the business better.'}
 ];
 const byId = Object.fromEntries(CARDS.map(c => [c.id, c]));
 const $ = s => document.querySelector(s);
@@ -2619,7 +2635,7 @@ function noteTime(m) { if (m && m.time && (m.event === 'open' || m.event === 'ke
 const now = () => Date.now() - offset;
 function pub(kind, obj) {
   return fetch(RELAY + TOPIC + '-' + kind, { method: 'POST', body: JSON.stringify(obj) })
-    .then(r => { if (!r.ok) throw new Error(r.status); }).catch(() => { toast('Connection problem — trying again'); setTimeout(() => pub(kind, obj), 2500); });
+    .then(r => { if (!r.ok) throw new Error(r.status); }).catch(() => { toast('Connection hiccup, trying again'); setTimeout(() => pub(kind, obj), 2500); });
 }
 function sub(kind, fn) {
   let es;
@@ -2638,14 +2654,26 @@ let seen = new Set();
 let session = { phase: 'open', endsAt: 0 };
 let players = {};
 
+const TOUCH = matchMedia('(hover: none), (pointer: coarse)').matches;
 function brickEl(card, opts = {}) {
   const d = document.createElement('div');
   d.className = 'brick' + (card.dark ? ' dark' : '');
   d.style.setProperty('--c', card.c);
   d.dataset.id = card.id;
-  d.innerHTML = `<div class="ic">${card.ic}</div><div class="nm">${esc(card.nm)}</div><div class="df">${esc(card.df)}</div>` + (opts.flip ? `<button class="flip" aria-label="Read definition">i</button>` : '');
+  d.innerHTML = `<div class="ic">${card.ic}</div><div class="nm">${esc(card.nm)}</div>` + (opts.info ? `<button class="info" aria-label="What does this mean?">i</button>` : '');
   return d;
 }
+function cardHTML(c, i) {
+  return `<div class="hd ${c.dark ? 'dark' : ''}" style="--c:${c.c}"><div class="ic">${c.ic}</div><h3>${esc(c.nm)}</h3></div>
+    <div class="bd">${esc(c.df)}</div>` + (i === undefined ? '' : `<div class="ft">${i + 1} of ${CARDS.length}</div>`);
+}
+function openSheet(c) {
+  $('#sheet').innerHTML = `<div class="ccard">${cardHTML(c)}<button class="cta" id="sheetOk">Got it</button></div>`;
+  $('#sheet').classList.add('on'); $('#veil').classList.add('on');
+  $('#sheetOk').onclick = closeSheet;
+}
+function closeSheet() { $('#sheet').classList.remove('on'); $('#veil').classList.remove('on'); }
+$('#veil').onclick = closeSheet;
 
 // ----------------------------------------------------------------- JOIN
 $('#name').addEventListener('input', e => $('#joinBtn').disabled = e.target.value.trim().length < 2);
@@ -2658,19 +2686,21 @@ $('#joinBtn').onclick = () => {
   startExplore();
 };
 
-// ----------------------------------------------------------------- EXPLORE (flip cards)
+// ----------------------------------------------------------------- EXPLORE (six cards: a grid on laptops, a swipeable deck on phones)
 function startExplore() {
   $('#hello').textContent = '👋 ' + me.name;
-  const g = $('#flipGrid'); g.innerHTML = '';
+  const g = $('#deck'), dots = $('#dots'); g.innerHTML = ''; dots.innerHTML = '';
   CARDS.forEach((c, i) => {
-    const f = document.createElement('div'); f.className = 'fcard';
-    f.innerHTML = `<div class="seen">✓ read</div><div class="in">
-      <div class="face brick ${c.dark ? 'dark' : ''}" style="--c:${c.c}"><div class="ic">${c.ic}</div><div class="nm">${esc(c.nm)}</div><div style="font-size:12px;opacity:.8;margin-top:10px">tap to read</div></div>
-      <div class="face back" style="--c:${c.c}"><h3 class="fred">${c.ic} ${esc(c.nm)}</h3><p>${esc(c.df)}</p><div class="tap">tap to flip back</div></div></div>`;
-    f.style.animation = `rise .5s ${i * .07}s both`;
-    f.onclick = () => { f.classList.toggle('flipped'); seen.add(c.id); f.classList.add('was'); $('#seenCount').textContent = seen.size; buzz(); };
-    g.appendChild(f);
+    const f = document.createElement('div'); f.className = 'ccard'; f.innerHTML = cardHTML(c, i);
+    f.style.animation = `rise .5s ${i * .06}s both`; g.appendChild(f);
+    dots.appendChild(document.createElement('i'));
   });
+  const ds = [...dots.children];
+  const io = new IntersectionObserver(es => es.forEach(e => {
+    if (e.intersectionRatio > .6) { const k = [...g.children].indexOf(e.target); ds.forEach((d, j) => d.classList.toggle('on', j === k)); seen.add(CARDS[k].id); }
+  }), { root: matchMedia('(max-width:820px)').matches ? g : null, threshold: [.6] });
+  [...g.children].forEach(x => io.observe(x));
+  ds[0].classList.add('on');
   show('s-explore');
 }
 $('#toBuild').onclick = () => { startBuild(); writeMe({ status: 'building' }); };
@@ -2679,33 +2709,39 @@ $('#toBuild').onclick = () => { startBuild(); writeMe({ status: 'building' }); }
 let selected = null;
 function startBuild() { renderBuild(); show('s-build'); }
 function renderBuild() {
+  $('#buildHelp').textContent = TOUCH
+    ? 'Tap a card to add it to the tower, or press and hold to drag it. Number 1 is what LEGO needs most. Two cards stay out.'
+    : 'Drag a card onto the tower, or click a card and then a spot. Number 1 is what LEGO needs most. Two cards stay out.';
   const tray = $('#tray'); tray.innerHTML = '';
   CARDS.forEach(c => {
-    const b = brickEl(c, { flip: true });
-    if (picks.includes(c.id)) b.classList.add('used');
+    const b = brickEl(c, { info: true });
+    const at = picks.indexOf(c.id);
+    if (at >= 0) { b.classList.add('used'); }
     if (selected === c.id) b.classList.add('sel');
-    b.querySelector('.flip').addEventListener('pointerdown', e => e.stopPropagation());
-    b.querySelector('.flip').onclick = e => { e.stopPropagation(); b.classList.toggle('open'); };
+    const info = b.querySelector('.info');
+    ['pointerdown', 'touchstart', 'mousedown'].forEach(t => info.addEventListener(t, e => e.stopPropagation(), { passive: true }));
+    info.onclick = e => { e.stopPropagation(); openSheet(c); };
     attachDrag(b, c.id, null);
     tray.appendChild(b);
   });
   const sl = $('#slots'); sl.innerHTML = '';
   picks.forEach((id, i) => {
     const s = document.createElement('div'); s.className = 'slot' + (id ? ' filled' : ''); s.dataset.slot = i;
-    s.innerHTML = `<div class="n">${i + 1}</div>` + (id ? '' : `<div class="lab">${['Most critical', 'Second', 'Third', 'Fourth'][i]}</div>`);
+    s.innerHTML = `<div class="n">${i + 1}</div><div class="drop">${id ? '' : ['Needs it most', 'Second', 'Third', 'Fourth'][i]}</div>`;
+    const drop = s.querySelector('.drop');
     if (id) {
-      const b = brickEl(byId[id]); s.appendChild(b); attachDrag(b, id, i);
+      const b = brickEl(byId[id]); drop.appendChild(b); attachDrag(b, id, i);
       const x = document.createElement('button'); x.className = 'x'; x.textContent = '×'; x.setAttribute('aria-label', 'Remove');
-      x.addEventListener('pointerdown', e => e.stopPropagation());
+      ['pointerdown', 'touchstart', 'mousedown'].forEach(t => x.addEventListener(t, e => e.stopPropagation(), { passive: true }));
       x.onclick = e => { e.stopPropagation(); picks[i] = null; changed(); };
-      s.appendChild(x);
+      drop.appendChild(x);
     }
     s.onclick = () => { if (selected) { place(selected, i); selected = null; } };
     sl.appendChild(s);
   });
   const n = picks.filter(Boolean).length;
   $('#submitBtn').disabled = n < 4 || session.phase === 'locked';
-  $('#submitBtn').textContent = session.phase === 'locked' ? 'Answers are locked' : (n < 4 ? `Place ${4 - n} more` : 'Lock my tower');
+  $('#submitBtn').textContent = session.phase === 'locked' ? 'Answers are locked' : (n < 4 ? `Add ${4 - n} more` : 'Lock in my tower');
 }
 function place(id, slot, from = null) {
   const prev = picks.indexOf(id);
@@ -2719,44 +2755,75 @@ function changed(snapSlot) {
   if (snapSlot !== undefined) { const s = document.querySelector(`.slot[data-slot="${snapSlot}"]`); if (s) s.classList.add('snap'); }
   writeMe({ picks: picks.map(p => p || ''), status: 'building', updatedAt: Date.now() });
 }
+// Drag and drop. Mouse: drag straight away. Touch: press and hold (about 0.2 s) to pick a card up,
+// so normal swipes still scroll the page smoothly. A quick tap adds the card to the next free spot.
+let dragging = null, scrollV = 0, scrollRaf = 0;
+function autoScroll() { if (scrollV) window.scrollBy(0, scrollV); scrollRaf = dragging ? requestAnimationFrame(autoScroll) : 0; }
+function dragStart(el, x, y) {
+  const r = el.getBoundingClientRect();
+  const g = el.cloneNode(true); g.classList.add('drag-ghost'); g.classList.remove('sel', 'used', 'lift');
+  g.querySelectorAll('.info,.x').forEach(n => n.remove());
+  g.style.width = r.width + 'px'; document.body.appendChild(g);
+  dragging = { g, dx: x - r.left, dy: y - r.top }; el.classList.add('lift'); buzz(15);
+  dragMove(x, y); if (!scrollRaf) scrollRaf = requestAnimationFrame(autoScroll);
+}
+function dragMove(x, y) {
+  if (!dragging) return;
+  dragging.g.style.left = (x - dragging.dx) + 'px'; dragging.g.style.top = (y - dragging.dy) + 'px';
+  document.querySelectorAll('.slot.hot').forEach(s => s.classList.remove('hot'));
+  const t = slotAt(x, y); if (t) t.classList.add('hot');
+  const edge = 90; scrollV = y < edge ? -Math.ceil((edge - y) / 6) : (y > innerHeight - edge - 70 ? Math.ceil((y - innerHeight + edge + 70) / 6) : 0);
+}
+function dragEnd(el, x, y, id, fromSlot) {
+  const t = slotAt(x, y);
+  dragging.g.remove(); dragging = null; scrollV = 0; el.classList.remove('lift');
+  document.querySelectorAll('.slot.hot').forEach(s => s.classList.remove('hot'));
+  if (t) place(id, +t.dataset.slot, fromSlot);
+  else if (fromSlot !== null) { picks[fromSlot] = null; changed(); }
+}
+function tapCard(id, fromSlot) {
+  if (fromSlot !== null || picks.includes(id)) return;
+  const empty = picks.indexOf(null);
+  if (TOUCH && empty >= 0) { place(id, empty); return; }      // phones: a tap fills the next free spot
+  selected = selected === id ? null : id; renderBuild();
+  if (selected) toast('Now tap a spot on the tower');
+}
 function attachDrag(el, id, fromSlot) {
-  let sx, sy, ghost = null, moved = false, pid = null;
+  // touch
+  let tsx, tsy, hold = null, armed = false, moved = false;
+  el.addEventListener('touchstart', e => {
+    if (session.phase === 'locked' || e.touches.length > 1) return;
+    const t = e.touches[0]; tsx = t.clientX; tsy = t.clientY; armed = false; moved = false;
+    hold = setTimeout(() => { hold = null; armed = true; dragStart(el, tsx, tsy); }, 220);
+  }, { passive: true });
+  el.addEventListener('touchmove', e => {
+    const t = e.touches[0];
+    if (armed) { e.preventDefault(); dragMove(t.clientX, t.clientY); return; }
+    if (Math.hypot(t.clientX - tsx, t.clientY - tsy) > 8) { moved = true; clearTimeout(hold); hold = null; }   // a scroll, not a drag
+  }, { passive: false });
+  el.addEventListener('touchend', e => {
+    const t = e.changedTouches[0];
+    if (armed) { e.preventDefault(); armed = false; dragEnd(el, t.clientX, t.clientY, id, fromSlot); return; }
+    if (hold) { clearTimeout(hold); hold = null; if (!moved) { e.preventDefault(); tapCard(id, fromSlot); } }
+  });
+  el.addEventListener('touchcancel', () => { clearTimeout(hold); hold = null; if (armed) { armed = false; dragging && dragging.g.remove(); dragging = null; scrollV = 0; el.classList.remove('lift'); } });
+  el.addEventListener('contextmenu', e => e.preventDefault());
+  // mouse and pen
+  let sx, sy, down = false, mDrag = false;
   el.addEventListener('pointerdown', e => {
-    if (session.phase === 'locked') return;
-    pid = e.pointerId; sx = e.clientX; sy = e.clientY; moved = false;
-    el.setPointerCapture(pid);
+    if (e.pointerType === 'touch' || session.phase === 'locked' || e.button) return;
+    down = true; mDrag = false; sx = e.clientX; sy = e.clientY; e.preventDefault();
+    const mv = ev => {
+      if (!mDrag && Math.hypot(ev.clientX - sx, ev.clientY - sy) > 6) { mDrag = true; dragStart(el, sx, sy); }
+      if (mDrag) dragMove(ev.clientX, ev.clientY);
+    };
+    const up = ev => {
+      removeEventListener('pointermove', mv); removeEventListener('pointerup', up);
+      if (mDrag) dragEnd(el, ev.clientX, ev.clientY, id, fromSlot); else tapCard(id, fromSlot);
+      down = false;
+    };
+    addEventListener('pointermove', mv); addEventListener('pointerup', up);
   });
-  el.addEventListener('pointermove', e => {
-    if (pid !== e.pointerId) return;
-    if (!moved && Math.hypot(e.clientX - sx, e.clientY - sy) > 8) {
-      moved = true;
-      ghost = el.cloneNode(true); ghost.classList.add('drag-ghost'); ghost.classList.remove('open', 'sel', 'used');
-      document.body.appendChild(ghost);
-    }
-    if (moved) {
-      e.preventDefault();
-      ghost.style.left = (e.clientX - 110) + 'px'; ghost.style.top = (e.clientY - 40) + 'px';
-      document.querySelectorAll('.slot').forEach(s => s.classList.remove('hot'));
-      const t = slotAt(e.clientX, e.clientY); if (t) t.classList.add('hot');
-    }
-  });
-  const end = e => {
-    if (pid !== e.pointerId) return; pid = null;
-    if (moved) {
-      const t = slotAt(e.clientX, e.clientY);
-      ghost && ghost.remove(); ghost = null;
-      document.querySelectorAll('.slot').forEach(s => s.classList.remove('hot'));
-      if (t) place(id, +t.dataset.slot, fromSlot);
-      else if (fromSlot !== null) { picks[fromSlot] = null; changed(); }
-    } else if (fromSlot === null) {           // tap = select, then tap a level
-      if (picks.includes(id)) return;
-      selected = selected === id ? null : id;
-      const empty = picks.indexOf(null);
-      if (selected && window.innerWidth <= 820 && empty >= 0) { place(selected, empty); selected = null; } // phones: tap fills the next level
-      else { renderBuild(); if (selected) toast('Now tap a level on the tower'); }
-    }
-  };
-  el.addEventListener('pointerup', end); el.addEventListener('pointercancel', end);
 }
 function slotAt(x, y) {
   const els = document.elementsFromPoint(x, y);
@@ -2776,7 +2843,7 @@ function towerHTML(ids, target) {
   ids.forEach((id, i) => {
     if (!id) return; const c = byId[id]; const d = document.createElement('div');
     d.className = 'mb' + (c.dark ? ' dark' : ''); d.style.setProperty('--c', c.c);
-    d.innerHTML = `<b>${i + 1}</b>${c.ic} ${esc(c.nm)}`; d.style.animation = `rise .45s ${i * .12}s both`;
+    d.innerHTML = `<b>${i + 1}</b><span>${c.ic}&nbsp; ${esc(c.nm)}</span>`; d.style.animation = `rise .45s ${i * .12}s both`;
     target.appendChild(d);
   });
 }
@@ -2810,13 +2877,13 @@ function wallHTML(target, admin) {
   list.forEach(([id, p]) => {
     if (!admin && p.status !== 'locked') return;
     const d = document.createElement('div'); d.className = 'pcard';
-    const st = p.status === 'locked' ? '<span class="st ok">locked</span>' : (p.status === 'building' ? '<span class="st go">building</span>' : '<span class="st">reading cards</span>');
+    const st = p.status === 'locked' ? '<span class="st ok">locked</span>' : (p.status === 'building' ? '<span class="st go">building</span>' : '<span class="st">reading</span>');
     d.innerHTML = `<div class="who"><span>${esc(p.name || '…')}</span>${admin ? st : ''}</div>`;
     const pk = p.picks || ['', '', '', ''];
     for (let i = 0; i < 4; i++) {
       const c = byId[pk[i]]; const m = document.createElement('div');
       if (c) { m.className = 'mb2' + (c.dark ? ' dark' : ''); m.style.setProperty('--c', c.c); m.textContent = `${i + 1}. ${c.nm}`; }
-      else { m.className = 'mb2 empty'; m.textContent = `${i + 1}. —`; }
+      else { m.className = 'mb2 empty'; m.textContent = `${i + 1}.`; }
       d.appendChild(m);
     }
     target.appendChild(d);
@@ -2825,7 +2892,7 @@ function wallHTML(target, admin) {
 function renderReveal() {
   const on = session.phase === 'reveal';
   $('#reveal').style.display = on ? 'block' : 'none';
-  $('#waitMsg').textContent = on ? 'Here is what the whole group chose.' : (session.phase === 'locked' ? 'Answers are locked. Your facilitator will reveal the results soon…' : 'Waiting for your facilitator to reveal the group\'s choices…');
+  $('#waitMsg').textContent = on ? 'Here is what everyone chose.' : (session.phase === 'locked' ? 'Time\'s up. Your facilitator will share the results in a moment.' : 'Hang on. Your facilitator will show everyone\'s choices soon.');
   $('#editBtn').style.display = (session.phase === 'locked' || on) ? 'none' : '';
   if (on) { const ag = aggregate(); towerHTML(ag.order.slice(0, 4), $('#groupTower')); barsHTML($('#groupBars'), ag); wallHTML($('#pWall'), false); }
 }
@@ -2835,7 +2902,7 @@ function tick() {
   const left = session.endsAt ? Math.max(0, Math.ceil((session.endsAt - now()) / 1000)) : null;
   const txt = left === null ? '2:00' : `${Math.floor(left / 60)}:${String(left % 60).padStart(2, '0')}`;
   const t = $('#timer'); t.textContent = txt; t.classList.toggle('low', left !== null && left <= 15 && left > 0);
-  const a = $('#aTimer'); a.textContent = left === null ? '–:––' : txt; a.classList.toggle('low', left !== null && left <= 15 && left > 0);
+  const a = $('#aTimer'); a.textContent = left === null ? '2:00' : txt; a.classList.toggle('low', left !== null && left <= 15 && left > 0);
 }
 setInterval(tick, 250);
 
@@ -2854,12 +2921,12 @@ function onSession(v) {
   session = Object.assign({ phase: 'open', endsAt: 0 }, v || {});
   tick();
   if (!IS_ADMIN && me && (me.round || 'r0') !== (session.round || 'r0')) {   // facilitator reset the session
-    localStorage.removeItem('rl_me_' + SESSION); localStorage.removeItem('rl_rec_' + SESSION); myRec = {}; me = null; picks = [null, null, null, null]; seen = new Set(); show('s-join'); toast('New round started — please join again'); return;
+    localStorage.removeItem('rl_me_' + SESSION); localStorage.removeItem('rl_rec_' + SESSION); myRec = {}; me = null; picks = [null, null, null, null]; seen = new Set(); show('s-join'); toast('A new round has started. Please join again'); return;
   }
   if (!IS_ADMIN && me) {
     if (session.phase === 'locked' && prev !== 'locked' && $('#s-build').classList.contains('on')) {
       if (picks.filter(Boolean).length) { writeMe({ picks: picks.map(p => p || ''), status: picks.filter(Boolean).length === 4 ? 'locked' : 'building' }); }
-      toast('Time is up — answers are locked'); showDone();
+      toast('Time\'s up! Answers are locked'); showDone();
     }
     if (session.phase === 'reveal' && prev !== 'reveal') { showDone(); toast('Results are in!'); }
     if ($('#s-build').classList.contains('on')) renderBuild();
@@ -2923,7 +2990,7 @@ function initAdmin() {
   renderAdmin();
 }
 let resetArmed = 0;
-function confirmReset() { if (Date.now() - resetArmed < 3000) { resetArmed = 0; toast('Session cleared'); return true; } resetArmed = Date.now(); toast('Tap "Reset session" again within 3 seconds to clear everything'); return false; }
+function confirmReset() { if (Date.now() - resetArmed < 3000) { resetArmed = 0; toast('Session cleared'); return true; } resetArmed = Date.now(); toast('Tap Reset session again within 3 seconds to clear everything'); return false; }
 
 // ----------------------------------------------------------------- boot
 if (IS_ADMIN) initAdmin();
